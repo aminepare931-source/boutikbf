@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+import { SubscriptionBanner, type MySubscription } from "@/components/subscription-banner";
 import { OnlinePayButton } from "@/components/online-pay-button";
 import { usePaymentsEnabled } from "@/lib/payments/client";
 import { InstallBanner } from "@/components/install-banner";
@@ -127,6 +129,18 @@ export function AppShell({ children }: { children: ReactNode }) {
     ? Math.max(0, Math.ceil((trialEndsAt.getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
     : 15;
   const isExpired = isTrial && !!trialEndsAt && trialEndsAt.getTime() <= Date.now();
+
+  // Abonnement payé : fin proche, délai de grâce, ou abonnement terminé (voir la migration SQL)
+  const { data: sub } = useQuery({
+    queryKey: ["my-subscription", current?.id],
+    enabled: !!current?.id,
+    staleTime: 60_000,
+    queryFn: async () => {
+      const { data } = await (supabase as any).rpc("my_subscription", { p_shop: current!.id });
+      return (data ?? null) as MySubscription | null;
+    },
+  });
+  const lapsed = isExpired && sub?.state === "lapsed";
   const isSuspended = !!current?.is_suspended;
   const [billing, setBilling] = useState<"month" | "year">("month");
   // Les exports analytiques (CSV) sont réservés au Pro ; la sauvegarde reste libre.
@@ -346,11 +360,19 @@ export function AppShell({ children }: { children: ReactNode }) {
               >
                 <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest">
                   <Sparkles className="h-3.5 w-3.5 text-amber-500 animate-pulse" />
-                  {isExpired ? "Essai Terminé" : "Essai Gratuit Actif"}
+                  {isExpired
+                    ? lapsed
+                      ? "Abonnement terminé"
+                      : "Essai Terminé"
+                    : "Essai Gratuit Actif"}
                 </div>
                 <p className="text-[11px] mt-1.5 font-medium leading-normal text-muted-foreground/95">
                   {isExpired ? (
-                    "Votre essai de 15 jours a expiré. Veuillez activer une formule."
+                    lapsed ? (
+                      "Votre abonnement est terminé. Veuillez le renouveler."
+                    ) : (
+                      "Votre essai de 15 jours a expiré. Veuillez activer une formule."
+                    )
                   ) : (
                     <>
                       Formule Essentiel : il reste{" "}
@@ -583,11 +605,19 @@ export function AppShell({ children }: { children: ReactNode }) {
                   >
                     <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest">
                       <Sparkles className="h-3.5 w-3.5 text-amber-500 animate-pulse" />
-                      {isExpired ? "Essai Terminé" : "Essai Gratuit Actif"}
+                      {isExpired
+                        ? lapsed
+                          ? "Abonnement terminé"
+                          : "Essai Terminé"
+                        : "Essai Gratuit Actif"}
                     </div>
                     <p className="text-[11px] mt-1 font-medium leading-normal text-muted-foreground/95">
                       {isExpired ? (
-                        "Votre essai de 15 jours a expiré. Veuillez activer une formule."
+                        lapsed ? (
+                          "Votre abonnement est terminé. Veuillez le renouveler."
+                        ) : (
+                          "Votre essai de 15 jours a expiré. Veuillez activer une formule."
+                        )
                       ) : (
                         <>
                           Formule Essentiel : il reste{" "}
@@ -834,7 +864,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </div>
 
                 <h1 className="font-display text-2xl md:text-3xl font-black tracking-tight text-foreground">
-                  Période d&apos;essai de 15 jours expirée
+                  {lapsed ? "Votre abonnement est terminé" : "Période d'essai de 15 jours expirée"}
                 </h1>
                 <p className="mt-3 text-sm text-muted-foreground max-w-xl leading-relaxed font-medium">
                   L&apos;accès aux fonctionnalités de{" "}
@@ -984,6 +1014,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </div>
             ) : (
               <>
+                <SubscriptionBanner sub={sub} onRenew={(id) => handlePayPlan(id)} />
                 <InstallBanner />
                 {children}
               </>

@@ -1,5 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import {
+  CalendarClock,
   CreditCard,
   LayoutDashboard,
   Store,
@@ -30,6 +31,7 @@ const NAV = [
   { to: "/superadmin", label: "Vue d'ensemble", icon: LayoutDashboard, exact: true },
   { to: "/superadmin/shops", label: "Boutiques", icon: Store },
   { to: "/superadmin/payments", label: "Paiements", icon: CreditCard },
+  { to: "/superadmin/subscriptions", label: "Abonnements", icon: CalendarClock },
   { to: "/superadmin/users", label: "Utilisateurs", icon: Users },
   { to: "/superadmin/admins", label: "Admins & journal", icon: ShieldCheck },
 ] as const;

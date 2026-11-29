@@ -55,10 +55,13 @@ import { Route as SuperadminIndexRouteImport } from './routes/superadmin/index'
 import { Route as SuperadminAdminsRouteImport } from './routes/superadmin/admins'
 import { Route as SuperadminPaymentsRouteImport } from './routes/superadmin/payments'
 import { Route as SuperadminShopsRouteImport } from './routes/superadmin/shops'
+import { Route as SuperadminSubscriptionsRouteImport } from './routes/superadmin/subscriptions'
 import { Route as SuperadminUsersRouteImport } from './routes/superadmin/users'
+import { Route as ApiCronSubscriptionsRouteImport } from './routes/api.cron.subscriptions'
 import { Route as ApiPaymentsCheckoutRouteImport } from './routes/api.payments.checkout'
 import { Route as ApiPaymentsConfigRouteImport } from './routes/api.payments.config'
 import { Route as ApiPaymentsConfirmRouteImport } from './routes/api.payments.confirm'
+import { Route as ApiSubscriptionsRunRouteImport } from './routes/api.subscriptions.run'
 import { Route as ApiWebhooksGeniuspayRouteImport } from './routes/api.webhooks.geniuspay'
 import { Route as FShopIdCustomerIdRouteImport } from './routes/f.$shopId.$customerId'
 import { Route as SuperadminShopShopIdRouteImport } from './routes/superadmin/shop.$shopId'
@@ -293,10 +296,20 @@ const SuperadminShopsRoute = SuperadminShopsRouteImport.update({
   path: '/shops',
   getParentRoute: () => SuperadminRoute,
 } as any)
+const SuperadminSubscriptionsRoute = SuperadminSubscriptionsRouteImport.update({
+  id: '/subscriptions',
+  path: '/subscriptions',
+  getParentRoute: () => SuperadminRoute,
+} as any)
 const SuperadminUsersRoute = SuperadminUsersRouteImport.update({
   id: '/users',
   path: '/users',
   getParentRoute: () => SuperadminRoute,
+} as any)
+const ApiCronSubscriptionsRoute = ApiCronSubscriptionsRouteImport.update({
+  id: '/api/cron/subscriptions',
+  path: '/api/cron/subscriptions',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPaymentsCheckoutRoute = ApiPaymentsCheckoutRouteImport.update({
   id: '/api/payments/checkout',
@@ -311,6 +324,11 @@ const ApiPaymentsConfigRoute = ApiPaymentsConfigRouteImport.update({
 const ApiPaymentsConfirmRoute = ApiPaymentsConfirmRouteImport.update({
   id: '/api/payments/confirm',
   path: '/api/payments/confirm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSubscriptionsRunRoute = ApiSubscriptionsRunRouteImport.update({
+  id: '/api/subscriptions/run',
+  path: '/api/subscriptions/run',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiWebhooksGeniuspayRoute = ApiWebhooksGeniuspayRouteImport.update({
@@ -374,11 +392,14 @@ export interface FileRoutesByFullPath {
   '/superadmin/admins': typeof SuperadminAdminsRoute
   '/superadmin/payments': typeof SuperadminPaymentsRoute
   '/superadmin/shops': typeof SuperadminShopsRoute
+  '/superadmin/subscriptions': typeof SuperadminSubscriptionsRoute
   '/superadmin/users': typeof SuperadminUsersRoute
   '/superadmin/': typeof SuperadminIndexRoute
+  '/api/cron/subscriptions': typeof ApiCronSubscriptionsRoute
   '/api/payments/checkout': typeof ApiPaymentsCheckoutRoute
   '/api/payments/config': typeof ApiPaymentsConfigRoute
   '/api/payments/confirm': typeof ApiPaymentsConfirmRoute
+  '/api/subscriptions/run': typeof ApiSubscriptionsRunRoute
   '/api/webhooks/geniuspay': typeof ApiWebhooksGeniuspayRoute
   '/f/$shopId/$customerId': typeof FShopIdCustomerIdRoute
   '/superadmin/shop/$shopId': typeof SuperadminShopShopIdRoute
@@ -427,11 +448,14 @@ export interface FileRoutesByTo {
   '/superadmin/admins': typeof SuperadminAdminsRoute
   '/superadmin/payments': typeof SuperadminPaymentsRoute
   '/superadmin/shops': typeof SuperadminShopsRoute
+  '/superadmin/subscriptions': typeof SuperadminSubscriptionsRoute
   '/superadmin/users': typeof SuperadminUsersRoute
   '/superadmin': typeof SuperadminIndexRoute
+  '/api/cron/subscriptions': typeof ApiCronSubscriptionsRoute
   '/api/payments/checkout': typeof ApiPaymentsCheckoutRoute
   '/api/payments/config': typeof ApiPaymentsConfigRoute
   '/api/payments/confirm': typeof ApiPaymentsConfirmRoute
+  '/api/subscriptions/run': typeof ApiSubscriptionsRunRoute
   '/api/webhooks/geniuspay': typeof ApiWebhooksGeniuspayRoute
   '/f/$shopId/$customerId': typeof FShopIdCustomerIdRoute
   '/superadmin/shop/$shopId': typeof SuperadminShopShopIdRoute
@@ -483,11 +507,14 @@ export interface FileRoutesById {
   '/superadmin/admins': typeof SuperadminAdminsRoute
   '/superadmin/payments': typeof SuperadminPaymentsRoute
   '/superadmin/shops': typeof SuperadminShopsRoute
+  '/superadmin/subscriptions': typeof SuperadminSubscriptionsRoute
   '/superadmin/users': typeof SuperadminUsersRoute
   '/superadmin/': typeof SuperadminIndexRoute
+  '/api/cron/subscriptions': typeof ApiCronSubscriptionsRoute
   '/api/payments/checkout': typeof ApiPaymentsCheckoutRoute
   '/api/payments/config': typeof ApiPaymentsConfigRoute
   '/api/payments/confirm': typeof ApiPaymentsConfirmRoute
+  '/api/subscriptions/run': typeof ApiSubscriptionsRunRoute
   '/api/webhooks/geniuspay': typeof ApiWebhooksGeniuspayRoute
   '/f/$shopId/$customerId': typeof FShopIdCustomerIdRoute
   '/superadmin/shop/$shopId': typeof SuperadminShopShopIdRoute
@@ -539,11 +566,14 @@ export interface FileRouteTypes {
     | '/superadmin/admins'
     | '/superadmin/payments'
     | '/superadmin/shops'
+    | '/superadmin/subscriptions'
     | '/superadmin/users'
     | '/superadmin/'
+    | '/api/cron/subscriptions'
     | '/api/payments/checkout'
     | '/api/payments/config'
     | '/api/payments/confirm'
+    | '/api/subscriptions/run'
     | '/api/webhooks/geniuspay'
     | '/f/$shopId/$customerId'
     | '/superadmin/shop/$shopId'
@@ -592,11 +622,14 @@ export interface FileRouteTypes {
     | '/superadmin/admins'
     | '/superadmin/payments'
     | '/superadmin/shops'
+    | '/superadmin/subscriptions'
     | '/superadmin/users'
     | '/superadmin'
+    | '/api/cron/subscriptions'
     | '/api/payments/checkout'
     | '/api/payments/config'
     | '/api/payments/confirm'
+    | '/api/subscriptions/run'
     | '/api/webhooks/geniuspay'
     | '/f/$shopId/$customerId'
     | '/superadmin/shop/$shopId'
@@ -647,11 +680,14 @@ export interface FileRouteTypes {
     | '/superadmin/admins'
     | '/superadmin/payments'
     | '/superadmin/shops'
+    | '/superadmin/subscriptions'
     | '/superadmin/users'
     | '/superadmin/'
+    | '/api/cron/subscriptions'
     | '/api/payments/checkout'
     | '/api/payments/config'
     | '/api/payments/confirm'
+    | '/api/subscriptions/run'
     | '/api/webhooks/geniuspay'
     | '/f/$shopId/$customerId'
     | '/superadmin/shop/$shopId'
@@ -677,9 +713,11 @@ export interface RootRouteChildren {
   StartRoute: typeof StartRoute
   SuperadminRoute: typeof SuperadminRouteWithChildren
   PaiementRetourRoute: typeof PaiementRetourRoute
+  ApiCronSubscriptionsRoute: typeof ApiCronSubscriptionsRoute
   ApiPaymentsCheckoutRoute: typeof ApiPaymentsCheckoutRoute
   ApiPaymentsConfigRoute: typeof ApiPaymentsConfigRoute
   ApiPaymentsConfirmRoute: typeof ApiPaymentsConfirmRoute
+  ApiSubscriptionsRunRoute: typeof ApiSubscriptionsRunRoute
   ApiWebhooksGeniuspayRoute: typeof ApiWebhooksGeniuspayRoute
   FShopIdCustomerIdRoute: typeof FShopIdCustomerIdRoute
 }
@@ -1008,12 +1046,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SuperadminShopsRouteImport
       parentRoute: typeof SuperadminRoute
     }
+    '/superadmin/subscriptions': {
+      id: '/superadmin/subscriptions'
+      path: '/subscriptions'
+      fullPath: '/superadmin/subscriptions'
+      preLoaderRoute: typeof SuperadminSubscriptionsRouteImport
+      parentRoute: typeof SuperadminRoute
+    }
     '/superadmin/users': {
       id: '/superadmin/users'
       path: '/users'
       fullPath: '/superadmin/users'
       preLoaderRoute: typeof SuperadminUsersRouteImport
       parentRoute: typeof SuperadminRoute
+    }
+    '/api/cron/subscriptions': {
+      id: '/api/cron/subscriptions'
+      path: '/api/cron/subscriptions'
+      fullPath: '/api/cron/subscriptions'
+      preLoaderRoute: typeof ApiCronSubscriptionsRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/payments/checkout': {
       id: '/api/payments/checkout'
@@ -1034,6 +1086,13 @@ declare module '@tanstack/react-router' {
       path: '/api/payments/confirm'
       fullPath: '/api/payments/confirm'
       preLoaderRoute: typeof ApiPaymentsConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/subscriptions/run': {
+      id: '/api/subscriptions/run'
+      path: '/api/subscriptions/run'
+      fullPath: '/api/subscriptions/run'
+      preLoaderRoute: typeof ApiSubscriptionsRunRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/webhooks/geniuspay': {
@@ -1129,6 +1188,7 @@ interface SuperadminRouteChildren {
   SuperadminAdminsRoute: typeof SuperadminAdminsRoute
   SuperadminPaymentsRoute: typeof SuperadminPaymentsRoute
   SuperadminShopsRoute: typeof SuperadminShopsRoute
+  SuperadminSubscriptionsRoute: typeof SuperadminSubscriptionsRoute
   SuperadminUsersRoute: typeof SuperadminUsersRoute
   SuperadminIndexRoute: typeof SuperadminIndexRoute
   SuperadminShopShopIdRoute: typeof SuperadminShopShopIdRoute
@@ -1138,6 +1198,7 @@ const SuperadminRouteChildren: SuperadminRouteChildren = {
   SuperadminAdminsRoute: SuperadminAdminsRoute,
   SuperadminPaymentsRoute: SuperadminPaymentsRoute,
   SuperadminShopsRoute: SuperadminShopsRoute,
+  SuperadminSubscriptionsRoute: SuperadminSubscriptionsRoute,
   SuperadminUsersRoute: SuperadminUsersRoute,
   SuperadminIndexRoute: SuperadminIndexRoute,
   SuperadminShopShopIdRoute: SuperadminShopShopIdRoute,
@@ -1167,9 +1228,11 @@ const rootRouteChildren: RootRouteChildren = {
   StartRoute: StartRoute,
   SuperadminRoute: SuperadminRouteWithChildren,
   PaiementRetourRoute: PaiementRetourRoute,
+  ApiCronSubscriptionsRoute: ApiCronSubscriptionsRoute,
   ApiPaymentsCheckoutRoute: ApiPaymentsCheckoutRoute,
   ApiPaymentsConfigRoute: ApiPaymentsConfigRoute,
   ApiPaymentsConfirmRoute: ApiPaymentsConfirmRoute,
+  ApiSubscriptionsRunRoute: ApiSubscriptionsRunRoute,
   ApiWebhooksGeniuspayRoute: ApiWebhooksGeniuspayRoute,
   FShopIdCustomerIdRoute: FShopIdCustomerIdRoute,
 }

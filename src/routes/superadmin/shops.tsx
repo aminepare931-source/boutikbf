@@ -939,8 +939,14 @@ function PaymentsTab({
           </div>
           <div className="space-y-1.5">
             <Label>
-              Couvre jusqu'au <span className="font-normal text-muted-foreground">(optionnel)</span>
+              Couvre jusqu'au{" "}
+              <span className="font-normal text-muted-foreground">
+                (à renseigner pour les rappels)
+              </span>
             </Label>
+            <p className="text-xs text-muted-foreground">
+              Sans cette date, l&apos;abonnement ne sera jamais rappelé ni arrêté automatiquement.
+            </p>
             <Input
               type="date"
               value={coversUntil}
