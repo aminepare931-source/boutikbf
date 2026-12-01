@@ -75,7 +75,7 @@ type Plan = (typeof PLANS)[number];
 type Period = (typeof PERIODS)[number];
 
 const UNAVAILABLE =
-  "Le service de paiement est momentanément indisponible. Réessayez dans un instant ou payez par transfert.";
+  "Le paiement en ligne n'a pas pu démarrer. Réessayez dans un instant, ou payez par transfert.";
 
 function headers(env: PaymentsEnv) {
   return {

@@ -1080,14 +1080,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               <AlertTriangle className="h-6 w-6 animate-pulse" />
             </div>
             <DialogTitle className="font-display text-xl font-bold tracking-tight text-foreground">
-              {onlineEnabled && selectedPlanDetails?.id !== "sur-mesure"
-                ? "Payer votre abonnement"
-                : "Paiements en ligne indisponibles"}
+              {selectedPlanDetails?.id === "sur-mesure"
+                ? "Demander une offre sur mesure"
+                : "Payer votre abonnement"}
             </DialogTitle>
             <DialogDescription className="text-sm font-medium text-muted-foreground/90 mt-1">
-              {onlineEnabled && selectedPlanDetails?.id !== "sur-mesure"
-                ? "Réglez en ligne par Orange Money ou Moov Money, ou par transfert manuel ci-dessous."
-                : "Les paiements électroniques directs par carte et mobile money sont temporairement indisponibles (documents en cours d'examen par les opérateurs)."}
+              {selectedPlanDetails?.id === "sur-mesure"
+                ? "Écrivez-nous sur WhatsApp : nous préparons une offre adaptée à votre activité."
+                : onlineEnabled
+                  ? "Réglez en ligne par Orange Money ou Moov Money, ou par transfert manuel ci-dessous."
+                  : "Réglez par transfert Orange Money ou Moov Money en suivant les étapes ci-dessous, puis confirmez-nous le paiement sur WhatsApp : votre formule est activée dès que nous le recevons."}
             </DialogDescription>
           </DialogHeader>
 

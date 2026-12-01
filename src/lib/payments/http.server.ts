@@ -18,7 +18,7 @@ const HEADERS = { "content-type": "application/json", "cache-control": "no-store
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: HEADERS });
 
-const NOT_ENABLED = "Le paiement en ligne n'est pas encore disponible.";
+const NOT_ENABLED = "Le paiement en ligne n'est pas activé : payez par transfert.";
 
 async function buildDeps(): Promise<Deps | null> {
   const env = readPaymentsEnv();
